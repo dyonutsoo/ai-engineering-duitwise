@@ -66,12 +66,12 @@ prompts/      system prompts and prompt versions
 ## Week 4 — Data Quality & Bias Report
 - [Data Quality & Bias Report](docs/week4_data_quality_report.md)
 - **Quality-gate decision: GO WITH CONDITIONS** for LHDN tax-relief data (FR1), KWSP EPF data (FR2) and AKPK debt-management data (FR3), all supporting FR4 citations
-- Evidence: V1 source references 448/448 pass; V2 RM amounts 666/666 pass; all 429 English PDF amounts agree with an independent extractor; every text-capture line matches its live page
-- Done after the first audit: YA 2025 BE notes, Bahasa Malaysia ruling, KWSP FAQ and five AKPK pages added; Bahasa Malaysia page-number noise removed (73 chunks → 0); usage terms confirmed from each publisher
+- Evidence: V1 source references 448/448 pass; V2 RM amounts 666/666 pass; V3 all 654 PDF amounts agree between two independent PDF readers; every text-capture line matches its live page
+- Done after the first audit: YA 2025 BE notes, Bahasa Malaysia ruling, KWSP FAQ and five AKPK pages added; Bahasa Malaysia page-number noise removed (73 chunks → 0); 10 split amounts and years repaired with a second PDF reader (rule V3); usage terms confirmed from each publisher
 - Outstanding actions:
-  - P1: fix 4 RM amounts that pypdf splits in the Bahasa Malaysia ruling, and add a cross-extractor amount check
-  - P2: narrow FR3 to "budgeting basics and debt management" or add a budgeting source (FR3 budgeting is on HOLD)
-  - Map SSPN ↔ NESS, add Bahasa Malaysia KWSP/AKPK pages, and address users with business income (Form B)
+  - P1: narrow FR3 to "budgeting basics and debt management" or add a budgeting source (FR3 budgeting is on HOLD)
+  - P2: add the Bahasa Malaysia KWSP and AKPK pages (RAI4)
+  - Map SSPN ↔ NESS, and address users with business income (Form B)
 
 ## Weekly Progress
 | Week | Focus | Deliverable | Status |

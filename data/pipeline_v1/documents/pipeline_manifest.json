@@ -1,6 +1,6 @@
 {
   "pipeline_version": "week3-v1",
-  "generated_at_utc": "2026-11-23T14:59:34.800973+00:00",
+  "generated_at_utc": "2026-11-23T15:08:37.118194+00:00",
   "data_type": "documents",
   "configuration": {
     "chunk_size": 1000,
@@ -106,7 +106,7 @@
     {
       "source": "pr-7-2025.pdf",
       "pages": 68,
-      "characters": 119367,
+      "characters": 119362,
       "empty_pages": 0
     },
     {
@@ -118,7 +118,7 @@
     {
       "source": "ku-7-2025.pdf",
       "pages": 68,
-      "characters": 120189,
+      "characters": 120184,
       "empty_pages": 0
     },
     {
@@ -161,10 +161,10 @@
   "validation": {
     "output_count": 1,
     "output_sha256": [
-      "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f"
+      "0bf558217e98cc0530a4159eba4a5b4c87c956dbaec6983a81856eae19d46313"
     ],
     "output_bytes": [
-      700642
+      700634
     ]
   },
   "source_version": {

@@ -1,6 +1,6 @@
 # Week 3 Data Inventory — DuitWise MY
 
-Version: 1.2 (S03–S04 added after the Topic 4 audit; S05 KWSP and S06–S10 AKPK added to close the FR2 and FR3 gaps)
+Version: 1.3 (S03–S04 added after the Topic 4 audit; S05 KWSP and S06–S10 AKPK added to close the FR2 and FR3 gaps; split amounts and years repaired with a second PDF reader)
 Notebook: [`notebooks/week3_pipeline.ipynb`](../notebooks/week3_pipeline.ipynb)
 
 ## Step A1 — From Topic 2 Requirements to Data Needs
@@ -13,7 +13,7 @@ Notebook: [`notebooks/week3_pipeline.ipynb`](../notebooks/week3_pipeline.ipynb)
 | FR4 / RAI2: verifiable source references | Agency, document title, link and page for every chunk | Source register + page data | Each chunk carries this metadata, and a SHA-256 ties it to one exact file. |
 | FR5 / RAI5: state the year, flag outdated rules | Which year or version each source applies to | Text inside each source; retrieval date for web pages | The year must be read from the document, because a URL can mislead (see S01). Web pages have no version, so their retrieval date is recorded. |
 | FR6: redirect to an appropriate service | AKPK's free advisory and Debt Management Programme | S09, S10 (AKPK) | Lets refusals point users to a real, free service. |
-| NFR3: exact numbers | RM amounts preserved through preparation | All sources (666 RM amounts in total) | Amounts are checked after chunking. S04 extraction splits 4 amounts (see Observed Issues). |
+| NFR3: exact numbers | RM amounts preserved through preparation | All sources (666 RM amounts in total) | Amounts are checked after chunking, and every PDF amount is checked against a second reader (V3). |
 | RAI4: English / Bahasa Melayu parity | The same rules in both languages | S02 (English) and S04 (Bahasa Malaysia original) | KWSP and AKPK are captured in English only. |
 
 ## Step A4 — Source Inventory
@@ -36,7 +36,7 @@ Notebook: [`notebooks/week3_pipeline.ipynb`](../notebooks/week3_pipeline.ipynb)
 - **Misleading URL (S01):** the file sits under `eBE2025/` but covers YA 2024; the YA 2025 notes are under `eBE2026/` (S03). Both are published as `Nota_BE_e.pdf`, so they are stored with year-specific names.
 - **Repeated page headers (S02, S04):** six header lines appear on nearly every page and land in the middle of sentences. They are removed before chunking.
 - **Bahasa Malaysia page numbers (S04):** "Muka surat N daripada 65" lines were not matched by the English-only page-number rule and remained in 73 of 114 chunks. The rule now matches both languages, and 0 remain.
-- **Split amounts (S04):** pypdf inserts a space inside 4 amounts ("RM1 2,000", "RM1,0 00", "RM8,0 00", "RM1,4 50") and one year ("TT 202 1"). An independent extractor (macOS PDFKit) reads them correctly. All 429 amounts in S01–S03 agree between the two extractors.
+- **Split amounts and years (S04, S02) — fixed:** pypdf inserts a space inside 4 amounts in S04 ("RM1 2,000", "RM1,0 00", "RM8,0 00", "RM1,4 50") and inside 6 years ("TT 202 1" in S04; five "YA 202 5"-style years in S02). A second reader (pdfminer.six) reads them whole, so each is joined only where pdfminer confirms the joined value; all 10 repairs are logged in the notebook.
 - **Browser print-to-PDF is unreliable (S05):** six print-to-PDF saves of the KWSP page repeated bold text four times ("Akaun PersaraanAkaun PersaraanAkaun PersaraanAkaun Persaraan") and each contained only the FAQ answers that happened to be open. They were kept as a reference copy but not used; the page text was captured directly instead.
 - **Answers in images (S05):** the answers to Q10 and Q11 continue in illustrations without alt text, so that part is missing. The 75:15:10 contribution split is still covered by Q1 and an image description.
 - **Web-page clutter (S06–S10):** navigation, promotions, a hidden mobile copy of one list (S07) and customer testimonials (S08) were excluded during capture; each file's header records what was left out.

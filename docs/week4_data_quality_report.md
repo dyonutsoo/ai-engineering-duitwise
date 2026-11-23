@@ -138,7 +138,7 @@ No claim about system fairness is made; there is no retrieval or model yet.
 
 | Check | Result |
 |---|---|
-| Prepared file SHA-256 vs manifest | Match (`fefeb78d…eed4f`); two runs from empty folders identical |
+| Prepared file SHA-256 vs manifest | Match (`fefeb78d…eed4f`); Google Colab run and two local runs identical |
 | Source PDFs vs register SHA-256 | All four match |
 | V1 source reference completeness | 411 / 411 pass |
 | V2 RM amounts whole in a covering chunk | 654 / 654 pass (S01 98, S02 223, S03 108, S04 225) |

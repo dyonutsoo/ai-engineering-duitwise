@@ -1,6 +1,6 @@
 {
   "pipeline_version": "week3-v1",
-  "generated_at_utc": "2026-11-23T01:05:29.488167+00:00",
+  "generated_at_utc": "2026-11-23T06:11:48.409334+00:00",
   "data_type": "documents",
   "configuration": {
     "chunk_size": 1000,
@@ -11,12 +11,20 @@
   "processing_method": "remove-page-headers + fixed text chunks of 1000 characters, overlap 100",
   "sources": [
     {
-      "path": "data/raw/Nota_BE_e.pdf",
+      "path": "data/raw/Nota_BE_e_YA2024.pdf",
       "sha256": "e487091191eda26e282dfc846b5006fedc07353378ce49f1f68ac42427722aa6"
     },
     {
       "path": "data/raw/pr-7-2025.pdf",
       "sha256": "5e1ac8b62af6dbf8a62a1bb042346befc2cf25276e2235aec885b80f5be02718"
+    },
+    {
+      "path": "data/raw/Nota_BE_e_YA2025.pdf",
+      "sha256": "587421c806cb9b62ba9789627dadf7c85cc9b314ea99971935cb4e105c347222"
+    },
+    {
+      "path": "data/raw/ku-7-2025.pdf",
+      "sha256": "ff9d0b5304fde201f81ecb2ed773d6d945d70b57c23556ed38ea853b840020c0"
     }
   ],
   "outputs": [
@@ -24,17 +32,25 @@
   ],
   "source_output_mapping": [
     {
-      "source": "data/raw/Nota_BE_e.pdf",
+      "source": "data/raw/Nota_BE_e_YA2024.pdf",
       "output": "data/pipeline_v1/documents/prepared_text.jsonl"
     },
     {
       "source": "data/raw/pr-7-2025.pdf",
       "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/Nota_BE_e_YA2025.pdf",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/ku-7-2025.pdf",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
     }
   ],
   "inspection": [
     {
-      "source": "Nota_BE_e.pdf",
+      "source": "Nota_BE_e_YA2024.pdf",
       "pages": 33,
       "characters": 82201,
       "empty_pages": 0
@@ -44,20 +60,39 @@
       "pages": 68,
       "characters": 119367,
       "empty_pages": 0
+    },
+    {
+      "source": "Nota_BE_e_YA2025.pdf",
+      "pages": 36,
+      "characters": 92134,
+      "empty_pages": 0
+    },
+    {
+      "source": "ku-7-2025.pdf",
+      "pages": 68,
+      "characters": 120189,
+      "empty_pages": 0
     }
   ],
   "validation": {
     "output_count": 1,
     "output_sha256": [
-      "19ae9f1932ccbbfb8f0740e730d1bfdf46c5136751e8e92d8c31814240ac31fc"
+      "fefeb78d1ea9fc0f8c76c0c398c89f4763aa1043b9ffe440f3d99ccdecdeed4f"
     ],
     "output_bytes": [
-      308052
+      646964
     ]
   },
   "source_version": {
-    "Nota_BE_e.pdf": "YA 2024",
-    "pr-7-2025.pdf": "YA 2025 (seventh edition, updated for Finance Act 2024; replaces PR 4/2024)"
+    "Nota_BE_e_YA2024.pdf": "YA 2024 (superseded by S03 for YA 2025)",
+    "pr-7-2025.pdf": "YA 2025 (seventh edition, updated for Finance Act 2024; replaces PR 4/2024)",
+    "Nota_BE_e_YA2025.pdf": "YA 2025",
+    "ku-7-2025.pdf": "YA 2025 (Bahasa Malaysia original of S02)"
   },
-  "access_rights": "Publicly downloadable; reuse/redistribution terms not verified. Not committed to the public repo."
+  "access_rights": {
+    "Nota_BE_e_YA2024.pdf": "LHDN website notice: All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+    "pr-7-2025.pdf": "LHDN Public Ruling terms: one print or electronic copy for personal use; training use by professional firms; systemic reproduction, distribution and modification prohibited. Not committed to the public repo.",
+    "Nota_BE_e_YA2025.pdf": "LHDN website notice: All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+    "ku-7-2025.pdf": "LHDN Public Ruling terms: one print or electronic copy for personal use; training use by professional firms; systemic reproduction, distribution and modification prohibited. Not committed to the public repo."
+  }
 }

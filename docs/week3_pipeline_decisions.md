@@ -74,6 +74,18 @@ The same two PDFs were used for every configuration.
 
 **Where this ran:** the pipeline was run in Google Colab and in local Python 3.9, both with the pinned `pypdf==6.21.4`. Both gave the same prepared-output SHA-256 (`19ae9f19…c31fc`), and Cell 9 passed in Colab. The runtime line in Cell 1 shows which environment produced the saved notebook outputs. Cell 9's check is a repeatability smoke test, not proof of full cross-environment reproducibility.
 
+## Pipeline Workflow (as executed)
+
+| Stage | Notebook cells | What happens |
+|---|---|---|
+| Source | Cell 2 | Source register: file, agency, title, year, URL and expected SHA-256 for S01 and S02 |
+| Ingest | Cells 2–3 | PDFs retrieved from the official LHDN URLs into `data/raw/`; presence and SHA-256 verified |
+| Inspect | Step A3, Cell 8A | Pages, empty pages, characters, repeated lines, RM amounts and year mentions per source |
+| Prepare / transform | Cells 5A1–5A2, 8A | Repeated page headers removed; text chunked (fixed 1,000, overlap 100); agency, year, link and page range attached |
+| Validate | B3, Cells 7, 9 | Required fields, unique IDs, valid page ranges, 0 RM amounts lost, output exists and is non-empty, repeat run identical |
+| Store | Cells 5A2, 8A | `data/processed/prepared_text.jsonl` and `data/pipeline_v1/documents/prepared_text.jsonl` |
+| Record lineage | Cells 6A–6B, 7 | `data/week3_manifest.json` and `data/pipeline_v1/documents/pipeline_manifest.json` |
+
 ## ETL / ELT Decision
 
 **ETL.** Text is extracted and transformed (header removal, chunking, metadata) before the prepared data is stored for the application. V1 has two small, stable documents and one known target format, so there is no need to load raw data into a warehouse and transform it later. Raw PDFs remain re-downloadable and are verified by checksum, so the transformation can be rerun if the chunking choice changes.
@@ -93,6 +105,17 @@ The same two PDFs were used for every configuration.
 | **Record lineage** | Each source links to its exact output, with both checksums, the method and the version (Cells 6A, 6B, 7). | Stop on a missing file or checksum mismatch. |
 
 **Note:** the deeper content checks run in Part B (B3). Part C's own validation covers existence, size and fingerprints, and Cell 9 then confirms that Part C's output is identical to Part B's validated output.
+
+## Failure Points and Responses
+
+| # | Failure point | Likely impact | Response in the pipeline |
+|---|---|---|---|
+| F1 | A source PDF is replaced or updated by LHDN, or the wrong year is assumed (the `eBE2025` URL holds **YA 2024** notes) | Outdated relief amounts presented as current (FR5, RAI5) | Cell 3 stops on any SHA-256 mismatch until the new version is reviewed and registered; `applies_to` is read from the document text, not the URL |
+| F2 | Chunking cuts an RM amount or separates it from its context; repeated page headers land mid-sentence | Wrong number in an answer (NFR3) | Header removal before chunking; 100-character overlap keeps cut numbers whole in the neighbouring chunk; B3 stops if any RM amount is lost |
+| F3 | A PDF has no text layer (scanned document) | No usable text; empty knowledge source | Inspection raises an error when no text can be extracted; OCR would be needed (outside Topic 3) |
+| F4 | A source cannot be retrieved automatically (KWSP site bot check; LHDN URL unavailable) | FR2 has no data; pipeline cannot start | Cell 3 stops when a registered file is missing; S03 (KWSP) is recorded as not ingested in the inventory |
+
+F1 and F2 are also shown on [`week3_pipeline_diagram.png`](week3_pipeline_diagram.png).
 
 ## Changes from the Lab's Template Code
 
@@ -118,3 +141,14 @@ The same two PDFs were used for every configuration.
 | O1 | FR2, FR3 | Answer correctness | Knowledge Source | None | **Not started:** no KWSP or AKPK data yet |
 
 **Correction to Week 2:** `week2_architecture_decisions.md` says the Knowledge Source keeps "tables and numbers intact". Week 3 shows the numbers survive, but table layout does not: text extraction flattens S01's tables. This should be revisited in Topic 4.
+
+## Reflection
+
+The most important lesson from Week 3 is that a preparation method has to be chosen from evidence on the actual documents, not by default. The lab's paragraph-aware splitter looked like the safer choice for preserving context, but on these LHDN PDFs it performed worst: 22 tiny fragments, 23 numbers cut at chunk boundaries and 3 RM amounts lost. Blank lines in the PDFs fall inside tables and sentences, so they do not mark real paragraphs. Measuring the outcomes that matter for DuitWise MY (whole RM amounts for NFR3, page references for FR4) made the decision clear, and fixed chunks with overlap lost no amounts.
+
+The second lesson is that metadata can be wrong even when it looks official. The `eBE2025` URL suggested YA 2025, but the document itself covers YA 2024. If the year had been taken from the URL, the knowledge source would have presented the wrong year's reliefs as current, which is exactly the risk RAI5 is meant to prevent. Reading the year from the document and fixing each source to a SHA-256 turned this into a checkable rule.
+
+The main limitations carried forward are:
+- only LHDN tax documents are prepared, so FR2 (EPF) and FR3 (budgeting) have no data yet;
+- table layout is flattened by text extraction, and the Lifestyle relief cap is stored apart from its heading;
+- the checks prove that the data is complete and traceable, not that answers built on it will be correct, which needs retrieval and evaluation in later topics.

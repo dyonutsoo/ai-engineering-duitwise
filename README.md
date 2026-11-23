@@ -59,6 +59,7 @@ prompts/      system prompts and prompt versions
 - [Pipeline diagram](docs/week3_pipeline_diagram.png) ([editable .drawio](docs/week3_pipeline_diagram.drawio))
 - [Pipeline decisions](docs/week3_pipeline_decisions.md) — chunking comparison, stage contracts, traceability
 - Lineage: [Part B manifest](data/week3_manifest.json), [Part C run manifest](data/pipeline_v1/documents/pipeline_manifest.json), [prepared data preview](data/processed/prepared_text_sample.jsonl)
+- Data cards: [Part B prepared data](data/processed/README.md), [Part C executed pipeline output](data/pipeline_v1/documents/README.md)
 
 > Full prepared text and source PDFs are not committed, because the publishers' reuse terms have not been verified. The notebook downloads the public PDFs and regenerates the prepared data; the checksums in the manifests identify the exact versions.
 

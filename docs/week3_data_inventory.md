@@ -37,6 +37,6 @@ Notebook: [`notebooks/week3_pipeline.ipynb`](../notebooks/week3_pipeline.ipynb)
 | Artefact | Location | In public repo? |
 |---|---|---|
 | Raw PDFs | `data/raw/` in the Colab workspace; re-downloadable from the URLs above | No |
-| Full prepared text | `data/processed/prepared_text.jsonl`, `data/pipeline_v1/documents/prepared_text.jsonl` | No: contains full document text, and reuse terms are not verified. Kept in `week3_full_prepared_PRIVATE.zip`. |
+| Full prepared text | `data/processed/prepared_text.jsonl`, `data/pipeline_v1/documents/prepared_text.jsonl` | No: contains full document text, and reuse terms are not verified. Held in private storage outside the public repository (the student's local storage), with SHA-256 and record counts documented in [`data/processed/README.md`](../data/processed/README.md) and [`data/pipeline_v1/documents/README.md`](../data/pipeline_v1/documents/README.md). |
 | Short preview (3 records per source, 300 characters each) | `data/processed/prepared_text_sample.jsonl` | Yes |
 | Lineage manifests | `data/week3_manifest.json`, `data/pipeline_v1/documents/pipeline_manifest.json` | Yes |

@@ -1,6 +1,6 @@
 {
   "pipeline_version": "week3-v1",
-  "generated_at_utc": "2026-11-23T13:37:54.450841+00:00",
+  "generated_at_utc": "2026-11-23T14:06:38.977874+00:00",
   "data_type": "documents",
   "configuration": {
     "chunk_size": 1000,
@@ -25,6 +25,30 @@
     {
       "path": "data/raw/ku-7-2025.pdf",
       "sha256": "ff9d0b5304fde201f81ecb2ed773d6d945d70b57c23556ed38ea853b840020c0"
+    },
+    {
+      "path": "data/raw/kwsp_account-restructuring-faq_en.txt",
+      "sha256": "ca015a0391b01ff3f13bc1b5ba1c4b58fd741f75321d16761cb39621cbaa1901"
+    },
+    {
+      "path": "data/raw/akpk_planning-your-financial-freedom.txt",
+      "sha256": "4c7d933c32de11c59f8ee80506a249f1cc173693b262c91a00e108a03ea8e097"
+    },
+    {
+      "path": "data/raw/akpk_debt-management-beware-habits.txt",
+      "sha256": "00fba4a9ab3d9adccf849630a78a3cda4a77b5e5c65f5ca55c34cf70371a7856"
+    },
+    {
+      "path": "data/raw/akpk_debt-management.txt",
+      "sha256": "7970f29c71ed296d3296f6e4013f9e67a0634340e33c4e2523e7c979e75e9592"
+    },
+    {
+      "path": "data/raw/akpk_debt-management-seek-right-help.txt",
+      "sha256": "63128f5e0ce9f4a63c03e90735670cea5a093553fe2264bf9538881602faa39d"
+    },
+    {
+      "path": "data/raw/akpk_debt-management-programme.txt",
+      "sha256": "cb3744810b0d732b7027d85093436bdfdbec0d12eccbfcf30b156cd135291918"
     }
   ],
   "outputs": [
@@ -45,6 +69,30 @@
     },
     {
       "source": "data/raw/ku-7-2025.pdf",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/kwsp_account-restructuring-faq_en.txt",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/akpk_planning-your-financial-freedom.txt",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/akpk_debt-management-beware-habits.txt",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/akpk_debt-management.txt",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/akpk_debt-management-seek-right-help.txt",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/akpk_debt-management-programme.txt",
       "output": "data/pipeline_v1/documents/prepared_text.jsonl"
     }
   ],
@@ -72,27 +120,75 @@
       "pages": 68,
       "characters": 120189,
       "empty_pages": 0
+    },
+    {
+      "source": "kwsp_account-restructuring-faq_en.txt",
+      "pages": 1,
+      "characters": 13701,
+      "empty_pages": 0
+    },
+    {
+      "source": "akpk_planning-your-financial-freedom.txt",
+      "pages": 1,
+      "characters": 3836,
+      "empty_pages": 0
+    },
+    {
+      "source": "akpk_debt-management-beware-habits.txt",
+      "pages": 1,
+      "characters": 2626,
+      "empty_pages": 0
+    },
+    {
+      "source": "akpk_debt-management.txt",
+      "pages": 1,
+      "characters": 2029,
+      "empty_pages": 0
+    },
+    {
+      "source": "akpk_debt-management-seek-right-help.txt",
+      "pages": 1,
+      "characters": 2260,
+      "empty_pages": 0
+    },
+    {
+      "source": "akpk_debt-management-programme.txt",
+      "pages": 1,
+      "characters": 5702,
+      "empty_pages": 0
     }
   ],
   "validation": {
     "output_count": 1,
     "output_sha256": [
-      "fefeb78d1ea9fc0f8c76c0c398c89f4763aa1043b9ffe440f3d99ccdecdeed4f"
+      "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f"
     ],
     "output_bytes": [
-      646964
+      700642
     ]
   },
   "source_version": {
     "Nota_BE_e_YA2024.pdf": "YA 2024 (superseded by S03 for YA 2025)",
     "pr-7-2025.pdf": "YA 2025 (seventh edition, updated for Finance Act 2024; replaces PR 4/2024)",
     "Nota_BE_e_YA2025.pdf": "YA 2025",
-    "ku-7-2025.pdf": "YA 2025 (Bahasa Malaysia original of S02)"
+    "ku-7-2025.pdf": "YA 2025 (Bahasa Malaysia original of S02)",
+    "kwsp_account-restructuring-faq_en.txt": "Rules effective 11 May 2024 (page retrieved 2026-11-23)",
+    "akpk_planning-your-financial-freedom.txt": "Web page current at retrieval (2026-11-23)",
+    "akpk_debt-management-beware-habits.txt": "Web page current at retrieval (2026-11-23)",
+    "akpk_debt-management.txt": "Web page current at retrieval (2026-11-23)",
+    "akpk_debt-management-seek-right-help.txt": "Web page current at retrieval (2026-11-23)",
+    "akpk_debt-management-programme.txt": "Web page current at retrieval (2026-11-23)"
   },
   "access_rights": {
     "Nota_BE_e_YA2024.pdf": "LHDN website notice: All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
     "pr-7-2025.pdf": "LHDN Public Ruling terms: one print or electronic copy for personal use; training use by professional firms; systemic reproduction, distribution and modification prohibited. Not committed to the public repo.",
     "Nota_BE_e_YA2025.pdf": "LHDN website notice: All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
-    "ku-7-2025.pdf": "LHDN Public Ruling terms: one print or electronic copy for personal use; training use by professional firms; systemic reproduction, distribution and modification prohibited. Not committed to the public repo."
+    "ku-7-2025.pdf": "LHDN Public Ruling terms: one print or electronic copy for personal use; training use by professional firms; systemic reproduction, distribution and modification prohibited. Not committed to the public repo.",
+    "kwsp_account-restructuring-faq_en.txt": "KWSP Terms & Conditions (updated 19 Nov 2026), s.6: content belongs to EPF; no licence to use it without EPF's prior written consent. Private coursework copy; not committed to the public repo.",
+    "akpk_planning-your-financial-freedom.txt": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+    "akpk_debt-management-beware-habits.txt": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+    "akpk_debt-management.txt": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+    "akpk_debt-management-seek-right-help.txt": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+    "akpk_debt-management-programme.txt": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo."
   }
 }

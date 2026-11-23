@@ -54,29 +54,29 @@ prompts/      system prompts and prompt versions
 - [Architecture decisions & traceability](docs/week2_architecture_decisions.md)
 
 ## Week 3 Deliverables
-- [Pipeline notebook](notebooks/week3_pipeline.ipynb) — Pathway A (PDF): ingest, inspect, prepare, validate, record lineage for four LHDN sources (YA 2024–2025, English and Bahasa Malaysia)
+- [Pipeline notebook](notebooks/week3_pipeline.ipynb) — Pathway A (PDF/TXT): ingest, inspect, prepare, validate, record lineage for ten sources: four LHDN PDFs (YA 2024–2025, English and Bahasa Malaysia), the KWSP EPF account restructuring FAQ and five AKPK pages
 - [Data inventory](docs/week3_data_inventory.md)
 - [Pipeline diagram](docs/week3_pipeline_diagram.png) ([editable .drawio](docs/week3_pipeline_diagram.drawio))
 - [Pipeline decisions](docs/week3_pipeline_decisions.md) — chunking comparison, stage contracts, traceability
 - Lineage: [Part B manifest](data/week3_manifest.json), [Part C run manifest](data/pipeline_v1/documents/pipeline_manifest.json), [prepared data preview](data/processed/prepared_text_sample.jsonl)
 - Data cards: [Part B prepared data](data/processed/README.md), [Part C executed pipeline output](data/pipeline_v1/documents/README.md)
 
-> Full prepared text and source PDFs are not committed: LHDN's Public Rulings permit one personal copy and prohibit reproduction and distribution, and LHDN's website reserves all rights. The notebook downloads the public PDFs and regenerates the prepared data; the checksums in the manifests identify the exact versions.
+> Full prepared text and source files are not committed: LHDN's Public Rulings permit one personal copy and prohibit reproduction and distribution, KWSP's terms require EPF's written consent for any use of its content, and LHDN and AKPK reserve all rights. The notebook downloads the public LHDN PDFs, reads the KWSP and AKPK text captures and regenerates the prepared data; the checksums in the manifests identify the exact versions.
 
 ## Week 4 — Data Quality & Bias Report
 - [Data Quality & Bias Report](docs/week4_data_quality_report.md)
-- **Quality-gate decision: GO WITH CONDITIONS** for the LHDN tax-relief data (S01–S04, YA 2024–2025, English and Bahasa Malaysia) supporting FR1 and FR4
-- Evidence: V1 source references 411/411 pass; V2 RM amounts 654/654 pass; all 429 English amounts agree with an independent extractor
-- Done after the first audit: YA 2025 BE notes added, Bahasa Malaysia ruling added, Bahasa Malaysia page-number noise removed (73 chunks → 0), usage terms confirmed from the documents
+- **Quality-gate decision: GO WITH CONDITIONS** for LHDN tax-relief data (FR1), KWSP EPF data (FR2) and AKPK debt-management data (FR3), all supporting FR4 citations
+- Evidence: V1 source references 448/448 pass; V2 RM amounts 666/666 pass; all 429 English PDF amounts agree with an independent extractor; every text-capture line matches its live page
+- Done after the first audit: YA 2025 BE notes, Bahasa Malaysia ruling, KWSP FAQ and five AKPK pages added; Bahasa Malaysia page-number noise removed (73 chunks → 0); usage terms confirmed from each publisher
 - Outstanding actions:
   - P1: fix 4 RM amounts that pypdf splits in the Bahasa Malaysia ruling, and add a cross-extractor amount check
-  - P2: ingest KWSP data; FR2 (EPF) and FR3 (budgeting) are on HOLD with no data yet
-  - Map SSPN ↔ NESS, and address the representation gap for users with business income (Form B)
+  - P2: narrow FR3 to "budgeting basics and debt management" or add a budgeting source (FR3 budgeting is on HOLD)
+  - Map SSPN ↔ NESS, add Bahasa Malaysia KWSP/AKPK pages, and address users with business income (Form B)
 
 ## Weekly Progress
 | Week | Focus | Deliverable | Status |
 |------|-------|-------------|--------|
 | W1 | System map + project scope | README + docs | ✅ |
 | W2 | Requirements, evaluation criteria, V1 architecture | week2_* docs + architecture diagram | ✅ |
-| W3 | V1 data pipeline for four LHDN tax documents (KWSP and AKPK data still to add) | Notebook + week3_* docs + manifests | ✅ |
-| W4 | Data quality and bias audit — GO WITH CONDITIONS (LHDN tax data, EN + BM) | week4_data_quality_report.md | ✅ |
+| W3 | V1 data pipeline for ten sources (LHDN, KWSP, AKPK) | Notebook + week3_* docs + manifests | ✅ |
+| W4 | Data quality and bias audit — GO WITH CONDITIONS (LHDN, KWSP, AKPK) | week4_data_quality_report.md | ✅ |

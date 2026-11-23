@@ -10,3 +10,7 @@ data/**/*.pdf
 data/processed/prepared_text.jsonl
 data/pipeline_v1/**/prepared_text.jsonl
 *.zip
+
+# Source documents stay private (publisher terms restrict redistribution)
+docs/*.pdf
+sources/

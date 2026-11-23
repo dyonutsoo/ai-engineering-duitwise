@@ -1,6 +1,6 @@
 {
   "pipeline_version": "week3-v1",
-  "generated_at_utc": "2026-11-23T13:37:16.485692+00:00",
+  "generated_at_utc": "2026-11-23T14:06:27.109991+00:00",
   "records": [
     {
       "source_id": "S01",
@@ -8,7 +8,7 @@
       "source_url": "https://ef.hasil.gov.my/eBE2025/Pdf/Nota_BE_e.pdf",
       "source_sha256": "e487091191eda26e282dfc846b5006fedc07353378ce49f1f68ac42427722aa6",
       "prepared_output": "data/processed/prepared_text.jsonl",
-      "prepared_sha256": "fefeb78d1ea9fc0f8c76c0c398c89f4763aa1043b9ffe440f3d99ccdecdeed4f",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
       "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
       "source_version": "YA 2024 (superseded by S03 for YA 2025)",
       "access_rights": "LHDN website notice: All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
@@ -20,7 +20,7 @@
       "source_url": "https://www.hasil.gov.my/wp-content/uploads/pr-7-2025.pdf",
       "source_sha256": "5e1ac8b62af6dbf8a62a1bb042346befc2cf25276e2235aec885b80f5be02718",
       "prepared_output": "data/processed/prepared_text.jsonl",
-      "prepared_sha256": "fefeb78d1ea9fc0f8c76c0c398c89f4763aa1043b9ffe440f3d99ccdecdeed4f",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
       "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
       "source_version": "YA 2025 (seventh edition, updated for Finance Act 2024; replaces PR 4/2024)",
       "access_rights": "LHDN Public Ruling terms: one print or electronic copy for personal use; training use by professional firms; systemic reproduction, distribution and modification prohibited. Not committed to the public repo.",
@@ -32,7 +32,7 @@
       "source_url": "https://ef.hasil.gov.my/eBE2026/Pdf/Nota_BE_e.pdf",
       "source_sha256": "587421c806cb9b62ba9789627dadf7c85cc9b314ea99971935cb4e105c347222",
       "prepared_output": "data/processed/prepared_text.jsonl",
-      "prepared_sha256": "fefeb78d1ea9fc0f8c76c0c398c89f4763aa1043b9ffe440f3d99ccdecdeed4f",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
       "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
       "source_version": "YA 2025",
       "access_rights": "LHDN website notice: All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
@@ -44,10 +44,82 @@
       "source_url": "https://www.hasil.gov.my/wp-content/uploads/ku-7-2025.pdf",
       "source_sha256": "ff9d0b5304fde201f81ecb2ed773d6d945d70b57c23556ed38ea853b840020c0",
       "prepared_output": "data/processed/prepared_text.jsonl",
-      "prepared_sha256": "fefeb78d1ea9fc0f8c76c0c398c89f4763aa1043b9ffe440f3d99ccdecdeed4f",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
       "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
       "source_version": "YA 2025 (Bahasa Malaysia original of S02)",
       "access_rights": "LHDN Public Ruling terms: one print or electronic copy for personal use; training use by professional firms; systemic reproduction, distribution and modification prohibited. Not committed to the public repo.",
+      "status": "Prepared; quality review pending"
+    },
+    {
+      "source_id": "S05",
+      "source_filename": "kwsp_account-restructuring-faq_en.txt",
+      "source_url": "https://www.kwsp.gov.my/en/member/account-centre/account-restructuring",
+      "source_sha256": "ca015a0391b01ff3f13bc1b5ba1c4b58fd741f75321d16761cb39621cbaa1901",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
+      "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
+      "source_version": "Rules effective 11 May 2024 (page retrieved 2026-11-23)",
+      "access_rights": "KWSP Terms & Conditions (updated 19 Nov 2026), s.6: content belongs to EPF; no licence to use it without EPF's prior written consent. Private coursework copy; not committed to the public repo.",
+      "status": "Prepared; quality review pending"
+    },
+    {
+      "source_id": "S06",
+      "source_filename": "akpk_planning-your-financial-freedom.txt",
+      "source_url": "https://www.akpk.org.my/planning-your-financial-freedom",
+      "source_sha256": "4c7d933c32de11c59f8ee80506a249f1cc173693b262c91a00e108a03ea8e097",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
+      "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
+      "source_version": "Web page current at retrieval (2026-11-23)",
+      "access_rights": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+      "status": "Prepared; quality review pending"
+    },
+    {
+      "source_id": "S07",
+      "source_filename": "akpk_debt-management-beware-habits.txt",
+      "source_url": "https://www.akpk.org.my/debt-management-beware-habits",
+      "source_sha256": "00fba4a9ab3d9adccf849630a78a3cda4a77b5e5c65f5ca55c34cf70371a7856",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
+      "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
+      "source_version": "Web page current at retrieval (2026-11-23)",
+      "access_rights": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+      "status": "Prepared; quality review pending"
+    },
+    {
+      "source_id": "S08",
+      "source_filename": "akpk_debt-management.txt",
+      "source_url": "https://www.akpk.org.my/debt-management",
+      "source_sha256": "7970f29c71ed296d3296f6e4013f9e67a0634340e33c4e2523e7c979e75e9592",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
+      "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
+      "source_version": "Web page current at retrieval (2026-11-23)",
+      "access_rights": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+      "status": "Prepared; quality review pending"
+    },
+    {
+      "source_id": "S09",
+      "source_filename": "akpk_debt-management-seek-right-help.txt",
+      "source_url": "https://www.akpk.org.my/debt-management-seek-right-help",
+      "source_sha256": "63128f5e0ce9f4a63c03e90735670cea5a093553fe2264bf9538881602faa39d",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
+      "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
+      "source_version": "Web page current at retrieval (2026-11-23)",
+      "access_rights": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
+      "status": "Prepared; quality review pending"
+    },
+    {
+      "source_id": "S10",
+      "source_filename": "akpk_debt-management-programme.txt",
+      "source_url": "https://www.akpk.org.my/debt-management-programme",
+      "source_sha256": "cb3744810b0d732b7027d85093436bdfdbec0d12eccbfcf30b156cd135291918",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f",
+      "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
+      "source_version": "Web page current at retrieval (2026-11-23)",
+      "access_rights": "AKPK website notice: (c)2026 AKPK, All Rights Reserved; no reuse licence stated. Not committed to the public repo.",
       "status": "Prepared; quality review pending"
     }
   ]

@@ -1,6 +1,6 @@
 # Week 3 Pipeline Decisions — DuitWise MY
 
-Version: 1.1 (S03 and S04 added, and Bahasa Malaysia page numbers removed, after the Topic 4 audit)
+Version: 1.2 (S03–S04 added and Bahasa Malaysia page numbers removed after the Topic 4 audit; S05 KWSP and S06–S10 AKPK added for FR2 and FR3)
 Diagram: [`week3_pipeline_diagram.png`](week3_pipeline_diagram.png) (editable source: [`week3_pipeline_diagram.drawio`](week3_pipeline_diagram.drawio))
 Notebook: [`notebooks/week3_pipeline.ipynb`](../notebooks/week3_pipeline.ipynb)
 Sources: [`week3_data_inventory.md`](week3_data_inventory.md)
@@ -9,19 +9,19 @@ Sources: [`week3_data_inventory.md`](week3_data_inventory.md)
 
 | Item | Decision |
 |---|---|
-| **Topic 2 requirements** | FR1, FR4 / RAI2, FR5 / RAI5, NFR3, NFR5, RAI4 |
-| **Selected sources** | S01 `Nota_BE_e_YA2024.pdf` (YA 2024), S02 `pr-7-2025.pdf` (YA 2025, English), S03 `Nota_BE_e_YA2025.pdf` (YA 2025), S04 `ku-7-2025.pdf` (YA 2025, Bahasa Malaysia); all from LHDN |
-| **Pathway** | A (PDF/TXT) only. The knowledge source is official PDF documents, so no other pathway applies. |
+| **Topic 2 requirements** | FR1, FR2, FR3, FR4 / RAI2, FR5 / RAI5, FR6, NFR3, NFR5, RAI4 |
+| **Selected sources** | LHDN PDFs S01–S04 (YA 2024–2025, English and Bahasa Malaysia); text captures of KWSP's account restructuring page (S05) and five AKPK pages (S06–S10) |
+| **Pathway** | A (PDF/TXT) only. The knowledge source is official PDF documents and web-page text, so no other pathway applies. |
 | **Chosen configuration** | Remove repeated page headers and page numbers (English and Bahasa Malaysia), then fixed 1,000-character chunks with 100-character overlap |
 | **Accepted limitation** | Chunks can start mid-sentence, and some caps are stored apart from their heading |
 | **ETL or ELT** | ETL |
 | **Batch or streaming** | Batch |
 | **Output location** | `data/processed/prepared_text.jsonl` (Part B), `data/pipeline_v1/documents/` (Part C) |
-| **Provenance / access caveat** | LHDN's usage terms prohibit reproducing the Public Rulings, so full text and PDFs stay out of the public repo |
+| **Provenance / access caveat** | LHDN's rulings prohibit reproduction, KWSP requires written consent, and LHDN and AKPK reserve all rights, so full text and source files stay out of the public repo |
 
 ## Step B3 — Comparison of Preparation Approaches
 
-The same four PDFs were used for every configuration.
+The same four PDFs were used for every configuration in the tables below; the six text captures are summarised after them.
 
 - **RM lost:** RM amount occurrences no longer complete in any chunk.
 - **Cut numbers:** boundaries falling inside a number.
@@ -40,6 +40,8 @@ The same four PDFs were used for every configuration.
 |---|---|---|---|
 | Paragraph-aware 500 (lab default) | Fixed 1,000, overlap 100, header removal | **A** (all four PDFs): 1,054 chunks, 42 tiny fragments, 7 RM amounts lost, 41 cut numbers. **E:** 411 chunks, no fragments, no RM amounts lost, 2 cut numbers (each still whole in the neighbouring chunk because of the overlap). | **Selected E.** **Benefit:** it is the only configuration that loses no RM amount on all four PDFs, which supports NFR3, and chunk offsets give page references for FR4. **Accepted limitation:** chunks can start mid-sentence and overlap duplicates some text. |
 
+**Text captures (S05–S10):** every configuration loses 0 RM amounts and cuts 0 numbers on these sources, because they are short, clean text. E produces 16 chunks for S05 and 21 for S06–S10, and keeps 5 of 8 probe pairs together (both misses are on AKPK pages S08 and S09). The same configuration is used for all sources so that every chunk has the same size and overlap.
+
 **Why paragraph-aware lost here:** blank lines in these PDFs do not reliably mark paragraphs. They fall inside tables and sentences, which creates tiny fragments, and long sections are still hard-cut at the size limit. This result applies to these four PDFs, not to documents in general.
 
 **Limits of this comparison:**
@@ -53,23 +55,23 @@ The same four PDFs were used for every configuration.
 
 | Check | Result |
 |---|---|
-| Inputs verified against the source register | S01–S04 checksums match |
-| Chunks exported | 411 (S01 90, S02 108, S03 101, S04 112); 646,964 bytes |
+| Inputs verified against the source register | S01–S10 checksums match |
+| Chunks exported | 448 (S01 90, S02 108, S03 101, S04 112, S05 16, S06–S10 21); 700,642 bytes |
 | B3 content checks | Required fields (including `language`) present, record IDs unique, page ranges valid, 0 RM amounts lost |
-| Cell 6B lineage validation | PASS, 4 records |
+| Cell 6B lineage validation | PASS, 10 records |
 | Cell 9 repeatability | PASS |
 | Part B vs Part C output | Identical |
-| Two local runs from empty folders + one Colab run | Identical. Prepared-output SHA-256: `fefeb78d1ea9fc0f8c76c0c398c89f4763aa1043b9ffe440f3d99ccdecdeed4f` |
-| Separate page-reference audit (outside the notebook code) | 411 of 411 records consistent with their PDF pages (4 confirmed by hand because their text runs across a page break) |
+| Two local runs from empty folders | Identical. Prepared-output SHA-256: `02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f` |
+| Separate page-reference audit (outside the notebook code) | 411 of 411 PDF records consistent with their pages (4 confirmed by hand because their text runs across a page break); the 37 text-capture records are single-page |
 
-**Where this ran:** the saved notebook outputs come from the Google Colab run (Cell 1 shows the runtime). Colab and local Python, both with the pinned `pypdf==6.21.4`, gave the same prepared-output SHA-256 (`fefeb78d…eed4f`). Cell 9's check is a repeatability smoke test, not proof of full cross-environment reproducibility.
+**Where this ran:** the saved notebook outputs come from a local Python run (Cell 1 shows the runtime); a Colab run of this ten-source version is still to be made. The previous four-source version gave the same SHA-256 in Colab and locally, with the pinned `pypdf==6.21.4`. Cell 9's check is a repeatability smoke test, not proof of full cross-environment reproducibility.
 
 ## Pipeline Workflow (as executed)
 
 | Stage | Notebook cells | What happens |
 |---|---|---|
-| Source | Cell 2 | Source register: file, agency, title, year, language, URL, expected SHA-256 and usage terms for S01–S04 |
-| Ingest | Cells 2–3 | PDFs retrieved from the official LHDN URLs into `data/raw/`; presence and SHA-256 verified |
+| Source | Cell 2 | Source register: file, agency, title, year, language, URL, expected SHA-256 and usage terms for S01–S10 |
+| Ingest | Cells 2–3 | LHDN PDFs retrieved from their official URLs; KWSP and AKPK text captures placed in `data/raw/`; presence and SHA-256 verified for all |
 | Inspect | Step A3, Cell 8A | Pages, empty pages, characters, repeated lines, RM amounts and year mentions per source |
 | Prepare / transform | Cells 5A1–5A2, 8A | Repeated page headers and page numbers removed; text chunked (fixed 1,000, overlap 100); agency, year, language, link and page range attached |
 | Validate | B3, Cells 7, 9 | Required fields, unique IDs, valid page ranges, 0 RM amounts lost, output exists and is non-empty, repeat run identical |
@@ -88,7 +90,7 @@ The same four PDFs were used for every configuration.
 
 | Stage | Contract / evidence | Failure response |
 |---|---|---|
-| **Ingest** | All four PDFs exist and match the SHA-256 in the source register (Cell 3). Usage terms recorded per source. | Stop for a missing file or changed checksum. |
+| **Ingest** | All ten sources exist and match the SHA-256 in the source register (Cell 3). Usage terms recorded per source. | Stop for a missing file or changed checksum. |
 | **Inspect** | Text is extractable, and page counts, empty pages, repeated lines and RM amounts are reported (Step A3, Cell 8A). | Stop if there is no extractable text (possible OCR need). |
 | **Prepare** | The chosen method produces chunks with agency, year, language, link and page fields (Cells 5A2, 8A). | Stop if no chunks are produced. |
 | **Validate** | Output exists and is non-empty, with SHA-256 and size recorded. B3 also checks fields, page ranges and RM amounts. | Stop for a missing or empty file, missing fields, or any lost RM amount. |
@@ -103,9 +105,11 @@ The same four PDFs were used for every configuration.
 | F1 | A source PDF is replaced or updated by LHDN, or the wrong year is assumed (the `eBE2025` URL holds **YA 2024** notes) | Outdated relief amounts presented as current (FR5, RAI5) | Cell 3 stops on any SHA-256 mismatch until the new version is reviewed and registered; `applies_to` is read from the document text, not the URL |
 | F2 | Chunking cuts an RM amount or separates it from its context; repeated page headers land mid-sentence | Wrong number in an answer (NFR3) | Header removal before chunking; 100-character overlap keeps cut numbers whole in the neighbouring chunk; B3 stops if any RM amount is lost |
 | F3 | A PDF has no text layer (scanned document) | No usable text; empty knowledge source | Inspection raises an error when no text can be extracted; OCR would be needed (outside Topic 3) |
-| F4 | A source cannot be retrieved automatically (KWSP and AKPK sites block automated access; LHDN URL unavailable) | FR2 and FR3 have no data; pipeline cannot start | Cell 3 stops when a registered file is missing; S05 (KWSP) and S06 (AKPK) are recorded as not ingested |
+| F4 | A source cannot be retrieved automatically (KWSP and AKPK sites block automated access; LHDN URL unavailable) | FR2 and FR3 have no data; pipeline cannot start | Their pages are captured as text in a browser, verified line by line against the live page, and placed in `data/raw/`; Cell 3 stops when a registered file is missing |
 | F5 | The PDF extractor itself misreads text: in S04, pypdf splits 4 RM amounts with a space ("RM8,0 00") | A Bahasa Malaysia answer could quote a broken amount (NFR3, RAI4) | **Open.** Found in the Topic 4 audit by comparing with a second extractor. Control until fixed: amounts for Bahasa Malaysia answers are taken from, or checked against, S02 |
 | F6 | A cleaning rule written for one language misses the other ("Muka surat N daripada 65" was not matched) | Page-number noise in 73 of 114 S04 chunks; lower-quality Bahasa Malaysia data | **Fixed.** Page-number rule now matches both languages; 0 remain |
+| F7 | A rule designed for multi-page PDFs misfires on another format: on a one-page text capture, every line counts as "repeated on half the pages" | All text of S05–S10 would be deleted as page headers | **Fixed before use.** Header removal only runs on documents with at least 3 pages; S01–S04 output is unchanged |
+| F8 | A browser's print-to-PDF of a web page duplicates bold text and captures only open FAQ answers | Garbled, incomplete EPF data | **Avoided.** The KWSP print-to-PDF saves were not used; the page text was captured directly |
 
 F1 and F2 are also shown on [`week3_pipeline_diagram.png`](week3_pipeline_diagram.png).
 
@@ -118,6 +122,8 @@ F1 and F2 are also shown on [`week3_pipeline_diagram.png`](week3_pipeline_diagra
 | Fixed chunks with overlap, plus header and page-number removal | Evidence-based selection (see the tables above) |
 | Page start and end recorded instead of `page: None` | FR4 needs a checkable source reference |
 | `language` field on every record | RAI4 (English / Bahasa Melayu parity) needs to know each chunk's language |
+| `extract_pages` reads `.txt` captures (content after the `---` header) | KWSP and AKPK pages cannot be downloaded as PDFs |
+| Header removal only for documents with 3+ pages | Prevents F7 |
 | Cell 7 accepts several sources and records relative paths | All PDFs go through one run, and manifests hold no machine-specific paths |
 | `pypdf` pinned to 6.21.4 | A different version could extract text differently and change the checksums |
 | `WEEK3_BASE` setting in Cell 1 | Lets the notebook run outside Colab; Colab still uses the lab's default path |
@@ -132,7 +138,8 @@ F1 and F2 are also shown on [`week3_pipeline_diagram.png`](week3_pipeline_diagra
 | O1 | FR7, RAI4 | Language parity | Knowledge Source | S02 (English) and S04 (Bahasa Malaysia) are parallel versions | **Partial:** 4 split amounts in S04 (F5) |
 | O3 | NFR3 | Numerical accuracy | Knowledge Source | 0 RM amounts lost in chunking; S01–S03 amounts agree with a second extractor | Partial: S04 extraction defect open |
 | O3 | NFR5 | Update time, no code changes | Document Update Process | Two sources added by extending the register | **Partial:** adding a source edits the notebook's register, so it is not yet "0 code changes"; update time not measured |
-| O1 | FR2, FR3 | Answer correctness | Knowledge Source | None | **Not started:** no KWSP or AKPK data yet |
+| O1 | FR2 | Answer correctness | Knowledge Source | S05: 16 chunks covering account structure, contribution split and all 26 FAQ answers | Data ready; correctness not yet tested |
+| O1 | FR3 | Answer correctness | Knowledge Source | S06–S10: 21 chunks on debt management and AKPK services | **Partial:** budgeting is covered only briefly |
 
 **Correction to Week 2:** `week2_architecture_decisions.md` says the Knowledge Source keeps "tables and numbers intact". Week 3 shows the numbers survive chunking, but table layout does not: text extraction flattens the BE notes' tables. This should be revisited in later topics.
 
@@ -144,8 +151,10 @@ The second lesson is that metadata can be wrong even when it looks official. The
 
 Adding the Bahasa Malaysia ruling after the Topic 4 audit showed a third lesson: a pipeline built and tested on one language can quietly treat another language worse. The page-number rule only knew "Page N of M", so 73 Bahasa Malaysia chunks kept page-number noise, and the extractor splits some Bahasa Malaysia amounts that it reads correctly in English. Both were invisible until the two language versions were compared.
 
+Closing the EPF and budgeting gaps added a fourth lesson about formats. The first attempt at the KWSP page, a browser print-to-PDF, repeated bold text four times and missed the collapsed FAQ answers, and a header rule written for long PDFs would have deleted every line of a one-page text capture. Capturing the page text directly, then checking every line against the live page, gave a cleaner and verifiable source.
+
 The main limitations carried forward are:
-- FR2 (EPF) and FR3 (budgeting) have no data yet;
+- FR3 data covers debt management well but budgeting only briefly, and KWSP and AKPK are captured in English only;
 - table layout is flattened by text extraction, and some caps are stored apart from their heading;
 - 4 amounts in S04 are mis-extracted;
 - the checks prove that the data is complete and traceable, not that answers built on it will be correct, which needs retrieval and evaluation in later topics.

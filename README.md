@@ -63,9 +63,20 @@ prompts/      system prompts and prompt versions
 
 > Full prepared text and source PDFs are not committed, because the publishers' reuse terms have not been verified. The notebook downloads the public PDFs and regenerates the prepared data; the checksums in the manifests identify the exact versions.
 
+## Week 4 — Data Quality & Bias Report
+- [Data Quality & Bias Report](docs/week4_data_quality_report.md)
+- **Quality-gate decision: GO WITH CONDITIONS** for the LHDN tax-relief data (YA 2024–2025) supporting FR1 and FR4
+- Evidence: V1 source references 198/198 pass; V2 RM amounts 321/321 pass; 15-item sample matches an independent extractor
+- Outstanding actions:
+  - P1: add the YA 2025 Form BE explanatory notes, label YA 2024 as history, map SSPN ↔ NESS
+  - P2: ingest KWSP data; FR2 (EPF) and FR3 (budgeting) are on HOLD with no data yet
+  - Verify LHDN reuse terms before publishing full prepared text
+  - Address the representation gap for users with business income (Form B)
+
 ## Weekly Progress
 | Week | Focus | Deliverable | Status |
 |------|-------|-------------|--------|
 | W1 | System map + project scope | README + docs | ✅ |
 | W2 | Requirements, evaluation criteria, V1 architecture | week2_* docs + architecture diagram | ✅ |
 | W3 | V1 data pipeline for LHDN tax documents (KWSP and AKPK data still to add) | Notebook + week3_* docs + manifests | ✅ |
+| W4 | Data quality and bias audit — GO WITH CONDITIONS (LHDN tax data) | week4_data_quality_report.md | ✅ |

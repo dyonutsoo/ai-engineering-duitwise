@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Pipeline | `notebooks/week3_pipeline.ipynb`, Cells 7, 8A and 9 |
+| Pipeline | `notebooks/week3_pipeline.ipynb`, Cells 7, 8A and 9 (Google Colab run, 23 Nov 2026) |
 | Run manifest | [`pipeline_manifest.json`](pipeline_manifest.json) |
 | Executed output | `prepared_text.jsonl`: 448 chunks from 10 sources, 700,642 bytes |
 | Output SHA-256 | `02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f` |

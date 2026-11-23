@@ -28,4 +28,4 @@ The file is therefore held in **private storage outside the public repository** 
 - [`../week3_manifest.json`](../week3_manifest.json) — source and output SHA-256 values, method, version and usage terms per source.
 - The executed notebook's Part B outputs (record counts, validation results and the comparison table).
 
-The SHA-256 above identifies the exact file. The notebook regenerates an identical file from the public LHDN URLs plus the six captured text files: two local runs from empty folders produced the same SHA-256.
+The SHA-256 above identifies the exact file. The notebook regenerates an identical file from the public LHDN URLs plus the six captured text files: the Google Colab run and two local runs from empty folders produced the same SHA-256.

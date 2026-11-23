@@ -61,10 +61,10 @@ The same four PDFs were used for every configuration in the tables below; the si
 | Cell 6B lineage validation | PASS, 10 records |
 | Cell 9 repeatability | PASS |
 | Part B vs Part C output | Identical |
-| Two local runs from empty folders | Identical. Prepared-output SHA-256: `02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f` |
+| Two local runs from empty folders + one Colab run | Identical. Prepared-output SHA-256: `02e9cc2e518c0751d6c0e025fef7882e00770e77d15841a16655826492113a9f` |
 | Separate page-reference audit (outside the notebook code) | 411 of 411 PDF records consistent with their pages (4 confirmed by hand because their text runs across a page break); the 37 text-capture records are single-page |
 
-**Where this ran:** the saved notebook outputs come from a local Python run (Cell 1 shows the runtime); a Colab run of this ten-source version is still to be made. The previous four-source version gave the same SHA-256 in Colab and locally, with the pinned `pypdf==6.21.4`. Cell 9's check is a repeatability smoke test, not proof of full cross-environment reproducibility.
+**Where this ran:** the saved notebook outputs come from the Google Colab run (Cell 1 shows the runtime), with the six text captures uploaded to `data/raw`. Colab and local Python, both with the pinned `pypdf==6.21.4`, gave the same prepared-output SHA-256 (`02e9cc2e…13a9f`). Cell 9's check is a repeatability smoke test, not proof of full cross-environment reproducibility.
 
 ## Pipeline Workflow (as executed)
 

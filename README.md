@@ -53,8 +53,18 @@ prompts/      system prompts and prompt versions
 - [V1 architecture diagram](docs/week2_architecture_v1.png) ([editable .drawio](docs/week2_architecture_v1.drawio))
 - [Architecture decisions & traceability](docs/week2_architecture_decisions.md)
 
+## Week 3 Deliverables
+- [Pipeline notebook](notebooks/week3_pipeline.ipynb) — Pathway A (PDF): ingest, inspect, prepare, validate, record lineage
+- [Data inventory](docs/week3_data_inventory.md)
+- [Pipeline diagram](docs/week3_pipeline_diagram.png) ([editable .drawio](docs/week3_pipeline_diagram.drawio))
+- [Pipeline decisions](docs/week3_pipeline_decisions.md) — chunking comparison, stage contracts, traceability
+- Lineage: [Part B manifest](data/week3_manifest.json), [Part C run manifest](data/pipeline_v1/documents/pipeline_manifest.json), [prepared data preview](data/processed/prepared_text_sample.jsonl)
+
+> Full prepared text and source PDFs are not committed, because the publishers' reuse terms have not been verified. The notebook downloads the public PDFs and regenerates the prepared data; the checksums in the manifests identify the exact versions.
+
 ## Weekly Progress
 | Week | Focus | Deliverable | Status |
 |------|-------|-------------|--------|
 | W1 | System map + project scope | README + docs | ✅ |
 | W2 | Requirements, evaluation criteria, V1 architecture | week2_* docs + architecture diagram | ✅ |
+| W3 | V1 data pipeline for LHDN tax documents (KWSP and AKPK data still to add) | Notebook + week3_* docs + manifests | ✅ |

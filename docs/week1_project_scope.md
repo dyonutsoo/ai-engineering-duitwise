@@ -18,7 +18,7 @@ A keyword search or FAQ page is not enough, because people ask questions in thei
 - **Evidence 2:** Only about 36% of active EPF members aged 18–55 had reached their age-based Basic Savings level as at October 2024.
   **Source / citation:** New Straits Times. (2024, December). *EPF: Only 36pct members meet current basic savings benchmark*. https://www.nst.com.my/business/corporate/2024/12/1147217/epf-only-36pct-members-meet-current-basic-savings-benchmark
 
-> Note: Both figures are reported by news outlets quoting BNM and EPF/Ministry of Finance. In Week 2, link the original BNM survey report or EPF release where available.
+> Note: Both figures are reported by news outlets quoting BNM and EPF/Ministry of Finance; the original BNM survey report and EPF release are not yet linked.
 
 ## Initial Related Work
 

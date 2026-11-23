@@ -1,0 +1,63 @@
+{
+  "pipeline_version": "week3-v1",
+  "generated_at_utc": "2026-11-23T01:05:29.488167+00:00",
+  "data_type": "documents",
+  "configuration": {
+    "chunk_size": 1000,
+    "overlap": 100,
+    "method": "fixed",
+    "remove_page_headers": true
+  },
+  "processing_method": "remove-page-headers + fixed text chunks of 1000 characters, overlap 100",
+  "sources": [
+    {
+      "path": "data/raw/Nota_BE_e.pdf",
+      "sha256": "e487091191eda26e282dfc846b5006fedc07353378ce49f1f68ac42427722aa6"
+    },
+    {
+      "path": "data/raw/pr-7-2025.pdf",
+      "sha256": "5e1ac8b62af6dbf8a62a1bb042346befc2cf25276e2235aec885b80f5be02718"
+    }
+  ],
+  "outputs": [
+    "data/pipeline_v1/documents/prepared_text.jsonl"
+  ],
+  "source_output_mapping": [
+    {
+      "source": "data/raw/Nota_BE_e.pdf",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    },
+    {
+      "source": "data/raw/pr-7-2025.pdf",
+      "output": "data/pipeline_v1/documents/prepared_text.jsonl"
+    }
+  ],
+  "inspection": [
+    {
+      "source": "Nota_BE_e.pdf",
+      "pages": 33,
+      "characters": 82201,
+      "empty_pages": 0
+    },
+    {
+      "source": "pr-7-2025.pdf",
+      "pages": 68,
+      "characters": 119367,
+      "empty_pages": 0
+    }
+  ],
+  "validation": {
+    "output_count": 1,
+    "output_sha256": [
+      "19ae9f1932ccbbfb8f0740e730d1bfdf46c5136751e8e92d8c31814240ac31fc"
+    ],
+    "output_bytes": [
+      308052
+    ]
+  },
+  "source_version": {
+    "Nota_BE_e.pdf": "YA 2024",
+    "pr-7-2025.pdf": "YA 2025 (seventh edition, updated for Finance Act 2024; replaces PR 4/2024)"
+  },
+  "access_rights": "Publicly downloadable; reuse/redistribution terms not verified. Not committed to the public repo."
+}

@@ -91,3 +91,9 @@ Links to: [`week2_requirements.md`](week2_requirements.md), [`week2_evaluation_c
 **Which architecture decision involved the most important trade-off? Which requirement drove the decision, and what trade-off did you accept?**
 
 **ADR3 (explicit scope / safety control)** involved the most important trade-off. It was driven by **FR6 and RAI1**: DuitWise MY must not give investment or product advice, because a user who follows a "recommendation" to withdraw EPF savings or buy a product could lose money that is hard to recover. Relying only on prompt instructions would be simpler, but it is hard to test and can be bypassed by rewording. An explicit control makes refusals more consistent and measurable. The trade-off I accepted is **false refusals**: borderline questions like "Is it better to keep my Akaun Fleksibel savings?" may be refused even when the user mostly wants information, which makes the assistant less helpful. To keep this trade-off visible, RAI1 has two thresholds (≥ 95% refusal of real advice requests and ≤ 10% false refusals), and refusals always include a redirect, such as AKPK's free advisory service, so the user still has somewhere useful to go.
+
+---
+
+## Week 3 Update
+
+The Knowledge Source and Document Update Process now have a first working version for LHDN documents. See [`week3_pipeline_decisions.md`](week3_pipeline_decisions.md) for evidence, including one correction to the Step C2 table above: numbers survive text extraction, but table layout does not.

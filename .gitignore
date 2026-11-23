@@ -5,3 +5,8 @@ __pycache__/
 .ipynb_checkpoints/
 data/raw/
 data/**/*.pdf
+
+# Week 3: full document text and source files stay out of the public repo
+data/processed/prepared_text.jsonl
+data/pipeline_v1/**/prepared_text.jsonl
+*.zip

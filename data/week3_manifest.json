@@ -1,0 +1,30 @@
+{
+  "pipeline_version": "week3-v1",
+  "generated_at_utc": "2026-11-23T01:05:02.127130+00:00",
+  "records": [
+    {
+      "source_id": "S01",
+      "source_filename": "Nota_BE_e.pdf",
+      "source_url": "https://ef.hasil.gov.my/eBE2025/Pdf/Nota_BE_e.pdf",
+      "source_sha256": "e487091191eda26e282dfc846b5006fedc07353378ce49f1f68ac42427722aa6",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "19ae9f1932ccbbfb8f0740e730d1bfdf46c5136751e8e92d8c31814240ac31fc",
+      "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
+      "source_version": "YA 2024",
+      "access_rights": "Publicly downloadable; reuse/redistribution terms not verified. Not committed to the public repo.",
+      "status": "Prepared; quality review pending"
+    },
+    {
+      "source_id": "S02",
+      "source_filename": "pr-7-2025.pdf",
+      "source_url": "https://www.hasil.gov.my/wp-content/uploads/pr-7-2025.pdf",
+      "source_sha256": "5e1ac8b62af6dbf8a62a1bb042346befc2cf25276e2235aec885b80f5be02718",
+      "prepared_output": "data/processed/prepared_text.jsonl",
+      "prepared_sha256": "19ae9f1932ccbbfb8f0740e730d1bfdf46c5136751e8e92d8c31814240ac31fc",
+      "processing_note": "remove-page-headers + fixed-char-1000-overlap-100",
+      "source_version": "YA 2025 (seventh edition, updated for Finance Act 2024; replaces PR 4/2024)",
+      "access_rights": "Publicly downloadable; reuse/redistribution terms not verified. Not committed to the public repo.",
+      "status": "Prepared; quality review pending"
+    }
+  ]
+}

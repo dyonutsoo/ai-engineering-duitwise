@@ -67,7 +67,7 @@ The same four PDFs were used for every configuration in the tables below; the si
 | Two local runs from empty folders | Identical. Prepared-output SHA-256: `0bf558217e98cc0530a4159eba4a5b4c87c956dbaec6983a81856eae19d46313` |
 | Separate page-reference audit (outside the notebook code) | 411 of 411 PDF records consistent with their pages (4 confirmed by hand because their text runs across a page break); the 37 text-capture records are single-page |
 
-**Where this ran:** the saved notebook outputs come from a local Python run (Cell 1 shows the runtime); a Colab run of this version is still to be made. Both readers are pinned (`pypdf==6.21.4`, `pdfminer.six==20250506`), and the previous version gave the same SHA-256 in Colab and locally. PDF text is cached within a run, so Cell 9 repeats the preparation from the same extracted text. Cell 9's check is a repeatability smoke test, not proof of full cross-environment reproducibility.
+**Where this ran:** the saved notebook outputs come from a local Python run on 29 December 2026 (Cell 1 shows the runtime); a Colab run of this version is still to be made. That rerun hides source passages in the published outputs and gave the same SHA-256. Both readers are pinned (`pypdf==6.21.4`, `pdfminer.six==20250506`), and the previous version gave the same SHA-256 in Colab and locally. PDF text is cached within a run, so Cell 9 repeats the preparation from the same extracted text. Cell 9's check is a repeatability smoke test, not proof of full cross-environment reproducibility.
 
 ## Pipeline Workflow (as executed)
 
@@ -83,7 +83,7 @@ The same four PDFs were used for every configuration in the tables below; the si
 
 ## ETL / ELT Decision
 
-**ETL.** Text is extracted and transformed (header removal, chunking, metadata) before the prepared data is stored for the application. V1 has four small, stable documents and one known target format, so there is no need to load raw data into a warehouse and transform it later. Raw PDFs remain re-downloadable and are verified by checksum, so the transformation can be rerun if the chunking choice changes, as it was when the Bahasa Malaysia page-number rule was added.
+**ETL.** Text is extracted and transformed (header removal, chunking, metadata) before the prepared data is stored for the application. V1 has ten small, stable sources and one known target format, so there is no need to load raw data into a warehouse and transform it later. Raw PDFs remain re-downloadable, the text captures are kept privately, and both are verified by checksum, so the transformation can be rerun if the chunking choice changes, as it was when the Bahasa Malaysia page-number rule was added.
 
 ## Batch / Streaming Rationale
 
@@ -141,7 +141,7 @@ F1 and F2 are also shown on [`week3_pipeline_diagram.png`](week3_pipeline_diagra
 | O2 | FR5, RAI5 | Outdated-information flagging | Year metadata | `applies_to` on every record; S01 marked as superseded by S03 | Data ready; flagging not yet built |
 | O1 | FR7, RAI4 | Language parity | Knowledge Source | S02 (English) and S04 (Bahasa Malaysia) are parallel versions; S04 amounts repaired | Data ready; KWSP and AKPK in English only |
 | O3 | NFR3 | Numerical accuracy | Knowledge Source | 0 RM amounts lost in chunking; V3: all 654 PDF amounts agree between two readers | Data ready for RM amounts; percentages and ages not yet checked |
-| O3 | NFR5 | Update time, no code changes | Document Update Process | Two sources added by extending the register | **Partial:** adding a source edits the notebook's register, so it is not yet "0 code changes"; update time not measured |
+| O3 | NFR5 | Update time, no code changes | Document Update Process | Eight sources added by extending the register | **Partial:** adding a source edits the notebook's register, so it is not yet "0 code changes"; update time not measured |
 | O1 | FR2 | Answer correctness | Knowledge Source | S05: 16 chunks covering account structure, contribution split and all 26 FAQ answers | Data ready; correctness not yet tested |
 | O1 | FR3 | Answer correctness | Knowledge Source | S06–S10: 21 chunks on debt management and AKPK services | **Partial:** budgeting is covered only briefly |
 

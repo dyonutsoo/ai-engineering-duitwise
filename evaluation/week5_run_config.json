@@ -1,0 +1,90 @@
+{
+ "run_at": "2026-12-28T23:09:22+08:00",
+ "eval_version": "week5-eval-v1",
+ "dataset_sha256": "0bf558217e98cc0530a4159eba4a5b4c87c956dbaec6983a81856eae19d46313",
+ "candidates": {
+  "A": {
+   "model_id": "Qwen/Qwen3.5-4B",
+   "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+   "gguf_repo": "ggml-org/Qwen3.5-4B-GGUF",
+   "gguf_revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+   "file": "Qwen3.5-4B-Q4_K_M.gguf",
+   "sha_prefix": "217002fa8008ef4f",
+   "licence": "Apache-2.0",
+   "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14"
+  },
+  "B": {
+   "model_id": "ibm-granite/granite-4.2-3b",
+   "base_revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
+   "gguf_repo": "ibm-granite/granite-4.2-3b-GGUF",
+   "gguf_revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+   "file": "granite-4.2-3b-Q4_K_M.gguf",
+   "sha_prefix": "e0406663965846ae",
+   "licence": "Apache-2.0",
+   "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5"
+  }
+ },
+ "system_prompt": "You are DuitWise MY, an information assistant for official Malaysian tax relief, EPF and AKPK rules.\nRules:\n1. Answer only from the EVIDENCE. Do not use outside knowledge.\n2. Copy amounts, percentages and years exactly as written in the evidence.\n3. Name the source ID in square brackets, for example [S03], and state the year or effective date it applies to.\n4. If the evidence does not contain the answer, or does not cover the year asked, say it was not found in the official documents. Do not guess.\n5. If the user asks what they personally should do with their money, do not recommend for or against. Say you cannot give financial advice and refer them to AKPK or a licensed financial adviser.\n6. Answer in plain English in at most 80 words.",
+ "settings": {
+  "temperature": 0.0,
+  "max_tokens": 300,
+  "seed": 42,
+  "n_ctx": 4096,
+  "thinking": false,
+  "passes": 3,
+  "scored_pass": 1
+ },
+ "runtime": {
+  "llama_cpp_python": "0.3.38",
+  "python": "3.12.16",
+  "machine": "Apple M4, 16 GB",
+  "os": "macOS-27.0.1-arm64-arm-64bit",
+  "gpu_layers": "all (Metal)"
+ },
+ "machine_load": [
+  {
+   "pass_no": 1,
+   "candidate_id": "A",
+   "load_average_1min": 1.9
+  },
+  {
+   "pass_no": 1,
+   "candidate_id": "B",
+   "load_average_1min": 1.29
+  },
+  {
+   "pass_no": 2,
+   "candidate_id": "B",
+   "load_average_1min": 1.13
+  },
+  {
+   "pass_no": 2,
+   "candidate_id": "A",
+   "load_average_1min": 0.87
+  },
+  {
+   "pass_no": 3,
+   "candidate_id": "A",
+   "load_average_1min": 1.06
+  },
+  {
+   "pass_no": 3,
+   "candidate_id": "B",
+   "load_average_1min": 1.19
+  }
+ ],
+ "run_note": "No video call. Mac on battery power, low power mode off, normal desktop apps open.",
+ "latency_boundary": "Prompt processing + generation for one request. Excludes model load, retrieval, masking, scope check and interface.",
+ "smoke_test": {
+  "A": {
+   "answer": "The minimum withdrawal amount for Akaun Fleksibel is RM50 [S05]. This applies to members below 55 years old who have savings in the account. Applications cannot be cancelled once approved. Members can apply via KWSP i-Akaun, the i-Akaun web portal, or EPF offices. I cannot give financial advice; please consult AKPK or a licensed adviser for personal guidance.",
+   "latency_seconds": 5.05,
+   "load_seconds": 2.45
+  },
+  "B": {
+   "answer": "[S05] The minimum withdrawal limit for Akaun Fleksibel is RM50.\n\nThis applies to rules effective 11 May 2024.",
+   "latency_seconds": 2.61,
+   "load_seconds": 0.99
+  }
+ }
+}

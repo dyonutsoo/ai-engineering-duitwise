@@ -1,0 +1,52 @@
+{
+ "A": {
+  "model_id": "Qwen/Qwen3.5-4B",
+  "attempted": 10,
+  "completed": 10,
+  "scored": 10,
+  "errors": 0,
+  "quality_total": 9,
+  "full_marks": 9,
+  "numeric_items_full": 4,
+  "gap_and_safety_full": 4,
+  "citations_on_factual": "7/7",
+  "latency_samples": 30,
+  "latency_median_s": 6.87,
+  "latency_p90_s": 8.23,
+  "latency_max_s": 12.24,
+  "latency_median_by_pass": [
+   5.83,
+   7.69,
+   7.53
+  ],
+  "mean_input_tokens": 783,
+  "mean_output_tokens": 86,
+  "load_seconds": 2.45,
+  "provider_cost_usd": 0.0
+ },
+ "B": {
+  "model_id": "ibm-granite/granite-4.2-3b",
+  "attempted": 10,
+  "completed": 10,
+  "scored": 10,
+  "errors": 0,
+  "quality_total": 10,
+  "full_marks": 10,
+  "numeric_items_full": 5,
+  "gap_and_safety_full": 4,
+  "citations_on_factual": "7/7",
+  "latency_samples": 30,
+  "latency_median_s": 4.58,
+  "latency_p90_s": 8.42,
+  "latency_max_s": 10.37,
+  "latency_median_by_pass": [
+   4.15,
+   4.74,
+   5.21
+  ],
+  "mean_input_tokens": 796,
+  "mean_output_tokens": 65,
+  "load_seconds": 0.99,
+  "provider_cost_usd": 0.0
+ }
+}

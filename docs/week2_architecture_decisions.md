@@ -1,8 +1,13 @@
 # Architecture Decisions & Traceability — DuitWise MY
 
-Version: 1.0
+Version: 1.1 (scope-change note, updated diagram and missing traceability rows)
 Diagram: [`week2_architecture_v1.png`](week2_architecture_v1.png) (editable source: [`week2_architecture_v1.drawio`](week2_architecture_v1.drawio))
 Links to: [`week2_requirements.md`](week2_requirements.md), [`week2_evaluation_criteria.md`](week2_evaluation_criteria.md)
+
+> **Scope change (29 December 2026).** On the lecturer's advice (25 November 2026), V1 is **English only**, because the build period is a few weeks. The original wording below is kept as a record, with these changes in force:
+> - The interface and the Language Model Service work in English only; the diagram now shows this. **RAI4** is deferred.
+> - FR2 now covers EPF accounts and Akaun Fleksibel, and FR3 covers debt management and budgeting basics (see [`week2_requirements.md`](week2_requirements.md)). No component changes.
+> - Topic 5 provisionally chose a model that runs on one computer, so V1 is a single-user prototype. Hosting it for phone users is an open decision.
 
 > V1 is a conceptual architecture. Components are labelled by function; specific models, retrieval methods, frameworks and platforms will be chosen in later topics.
 
@@ -72,6 +77,9 @@ Links to: [`week2_requirements.md`](week2_requirements.md), [`week2_evaluation_c
 | O2 | FR6, RAI1 | Advice refusal without over-blocking (≥ 95% refusal; ≤ 10% false refusal) | Scope / Safety Control + refusal-and-redirect path | Scope test set results (≥ 30 advice-seeking + ≥ 30 in-scope queries) |
 | O2 | RAI3 | Personal data protection (0 unmasked identifiers) | Privacy Control | Inspection of model payloads and logs from ≥ 20 synthetic-PII conversations |
 | O2 | FR5, RAI5 | Outdated-information flagging (≥ 95%) | Year metadata + Citation & Currency Check | Results on ≥ 15 unsupported-year / superseded-rule questions |
+| O1 | FR8, RAI2 | Correct "not found" replies (≥ 90%) (added in 1.1) | Citation & Currency Check | Results on ≥ 10 unanswerable questions |
+| O2 | NFR5 | Update without code changes (< 15 min; 0 changes) (added in 1.1) | Document Update Process | Controlled update test with a new LHDN document |
+| O3 | NFR6 | Reliability (≥ 99% successful responses) (added in 1.1) | Evaluation Point | Three full runs of the evaluation workload |
 | O3 | NFR3 | Numerical accuracy (≥ 95% exact match) | Knowledge Source (tables kept intact) + Citation & Currency Check | Number-by-number comparison of gold-set answers with source values |
 | O3 | NFR1, NFR4 | Response latency and cost (p90 < 5 s; < US$1.00 / 100 queries) | Evaluation Point (latency and cost logging) | Benchmark run over the evaluation workload |
 

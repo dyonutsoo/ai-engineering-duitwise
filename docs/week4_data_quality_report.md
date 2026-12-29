@@ -1,6 +1,6 @@
 # Week 4 Data Quality & Bias Report — DuitWise MY
 
-Audit date: 23 November 2026 · Version 1.3 (ten sources, split amounts repaired) · Labels: **Observed** (checked in this audit) · **Inferred risk** (plausible, not demonstrated) · **N.V.** (Not Verified)
+Audit date: 23 November 2026 · Version 1.4 (text corrections on 29 December 2026; checks and decision unchanged) · Labels: **Observed** (checked in this audit) · **Inferred risk** (plausible, not demonstrated) · **N.V.** (Not Verified)
 
 ## 1. Project and Data Overview
 
@@ -17,12 +17,14 @@ Audit date: 23 November 2026 · Version 1.3 (ten sources, split amounts repaired
 
 **Changes since the first audit:** S03 (YA 2025 BE notes) and S04 (Bahasa Malaysia ruling) were added and an S04 page-number defect fixed; then S05 (KWSP) and S06–S10 (AKPK) were added to close the FR2 and FR3 gaps; finally the S04 split amounts were repaired using a second PDF reader, which also found and repaired five split years in S02.
 
+**Corrections in version 1.4:** the SSPN/NESS finding (Section 2), the missing EPF eligibility rules (Sections 2 and 4), the published-text statement (Section 6) and the FR3 HOLD reference (Section 8). V1 has been English only since 25 November 2026, so S04 is set aside and P2 is on hold. P1 was closed on 29 December 2026 by narrowing FR3, and FR2 was narrowed in the same way.
+
 ## 2. Five-Dimension Quality Scorecard
 
 | Dimension | Finding | Evidence | Impact | Decision |
 |---|---|---|---|---|
-| **Completeness** | **Observed:** all relief items survive preparation (S01 G1–G22, S03 G1–G23, all detected section 6 headings in S02 and S04), and all 26 KWSP FAQ answers are present. Every record has every required field. **Gaps:** the second half of KWSP answers Q10 and Q11 is in images without alt text, and AKPK covers budgeting only briefly ("budget" appears 3 times, "DMP" 58 times). | Appendix B | FR1 and FR2 are supported; FR3 is supported for debt management, only partly for budgeting | **Pass** (FR1, FR2); **Warning** (FR3) |
-| **Consistency** | **Observed:** rules and names change between years. G2 covers "parents" in YA 2024 but "parents **or grandparents**" in YA 2025 (S03), with the same RM8,000 cap. The same scheme is "SSPN" in S01 and "NESS" in S02. | S01-0042 vs S03-0046; S01-0064 vs S02-0049 | Without year filtering, answers could mix years; a search for "SSPN" misses the YA 2025 rule | **Review** |
+| **Completeness** | **Observed:** all relief items survive preparation (S01 G1–G22, S03 G1–G23, all detected section 6 headings in S02 and S04), and all 26 KWSP FAQ answers are present. Every record has every required field. **Gaps:** the second half of KWSP answers Q10 and Q11 is in images without alt text; the KWSP page names the Akaun Sejahtera withdrawals (housing, education, health, Hajj, age 50) without their eligibility rules; and AKPK covers budgeting only briefly ("budget" appears 3 times, "DMP" 58 times). | Appendix B | FR1 is supported; FR2 is supported for account structure and Akaun Fleksibel, not for other withdrawals' eligibility; FR3 is supported for debt management, only partly for budgeting | **Pass** (FR1; FR2 accounts and Akaun Fleksibel); **Warning** (FR2 other withdrawals; FR3) |
+| **Consistency** | **Observed:** rules change between years, and names differ between documents. G2 covers "parents" in YA 2024 but "parents **or grandparents**" in YA 2025 (S03), with the same RM8,000 cap. The same scheme is "SSPN" in the BE notes (S01 and S03) but "NESS" in the English ruling (S02). | S01-0042 vs S03-0046; S03-0069 vs S02-0049 | Without year filtering, answers could mix years; a search for "SSPN" finds the BE notes but misses the ruling | **Review** |
 | **Accuracy** | **Observed defect, fixed:** pypdf split 4 RM amounts in S04 ("RM1 2,000", "RM8,0 00"…) and 6 years in S02 and S04 ("YA 202 5"). A second reader (pdfminer) reads them whole, so each was joined only where pdfminer confirms it (10 repairs, logged). After repair, all 654 PDF amounts agree between the two readers (V3), and every line of the six text captures matched its live page (298 lines, 3 image descriptions). | Appendix B; S04-0036 | Without the fix, a Bahasa Malaysia answer could quote a broken amount, and a year could be misread (NFR3, RAI4, FR5) | **Pass** |
 | **Timeliness** | **Observed:** S03 provides the YA 2025 BE notes; S01 is labelled "superseded by S03". KWSP rules are effective 11 May 2024 and AKPK pages are current at retrieval (23 Nov 2026). Nothing covers YA 2026. | Manifest `source_version` | YA 2025 and current EPF/AKPK questions are covered; web pages can change without notice | **Pass**; **Warning** (YA 2026, web changes) |
 | **Uniqueness** | **Observed:** 0 duplicate IDs and 0 duplicate chunks; 438/438 neighbouring pairs share exactly the planned 100-character overlap. S02 and S04 are the same ruling in two languages, by design. A hidden mobile copy of one AKPK list was excluded at capture. | Appendix B | Retrieval may return the same rule twice (EN and BM) | **Pass** |
@@ -50,7 +52,7 @@ Audit date: 23 November 2026 · Version 1.3 (ten sources, split amounts repaired
 
 | In-scope case | Expected evidence | Observed evidence / gap | Downstream effect |
 |---|---|---|---|
-| **EPF questions from young workers (FR2)** | Account structure, contribution split, Akaun Fleksibel withdrawal rules, application channels | **Observed:** S05 covers all of these in 16 chunks (75:15:10 split, RM50 minimum, under-55 condition, 3 working days payment). Q10/Q11 illustrations missing. | Common EPF questions are answerable with citations |
+| **EPF questions from young workers (FR2)** | Account structure, contribution split, Akaun Fleksibel withdrawal rules, application channels | **Observed:** S05 covers all of these in 16 chunks (75:15:10 split, RM50 minimum, under-55 condition, 3 working days payment). Q10/Q11 illustrations missing. **Gap:** no eligibility rules for housing, education, health or Hajj withdrawals. | Account and Akaun Fleksibel questions are answerable with citations; other withdrawal questions should get "not found" |
 | **Years of assessment (FR1)** | Current and previous year | **Observed:** YA 2024 = 90 chunks, YA 2025 = 321, **YA 2026 = 0** | YA 2026 questions have no source |
 
 Coverage was assessed by keyword and FAQ presence, which shows that a topic is covered, not that every condition is complete.
@@ -77,13 +79,13 @@ No claim about system fairness is made; there is no retrieval or model yet.
 | **Consent / basis** | Not applicable: public institutional publications. Consent applies later to user questions (RAI3). |
 | **Maintenance** | The project owner reviews sources each tax season and re-captures web pages before each release. Revalidation is triggered by a SHA-256 change, new LHDN documents, a budget changing reliefs, or a change on the KWSP or AKPK pages. |
 
-**Safeguards:** full text and source files are kept out of the public repository; the published preview shows text only for the BE notes and withholds it for the rulings, KWSP and AKPK; every source is pinned by SHA-256. **Required action:** obtain written consent from EPF (and permission from LHDN and AKPK) before any deployment that serves their content to other users.
+**Safeguards:** full text and source files are kept out of the public repository; the published preview shows short extracts (300 characters) only for the BE notes and withholds text for the rulings, KWSP and AKPK; the notebook's saved outputs also showed short passages from all ten sources until 29 December 2026, when they were replaced with counts and fingerprints (earlier commits still contain them); every source is pinned by SHA-256. **Required action:** obtain written consent from EPF (and permission from LHDN and AKPK) before any deployment that serves their content to other users.
 
 ## 7. Mitigation and Impact on Requirements
 
 | Priority | Improvement | Who / when | Requirements | Residual risk |
 |---|---|---|---|---|
-| **P1 — FR3 scope** | Either narrow FR3 to "budgeting basics and debt management" to match AKPK's content, or add a dedicated budgeting source | Project owner, before the proposal | FR3 | Budgeting answers stay thin until a source is added |
+| **P1 — FR3 scope (done, 29 December 2026: narrowed)** | Either narrow FR3 to "budgeting basics and debt management" to match AKPK's content, or add a dedicated budgeting source | Project owner, before the proposal | FR3 | Detailed budgeting questions get "not found" until a source is added |
 | **P2 — Language parity** | Capture the Bahasa Malaysia versions of the KWSP and AKPK pages through the same verified process | Project owner, before retrieval (Topic 5) | RAI4, FR2, FR3 | Other extraction errors in ordinary words (e.g. "p ublications") |
 
 **Completed since the first audit:** YA 2025 BE notes (S03), Bahasa Malaysia ruling (S04), KWSP EPF FAQ (S05), AKPK debt and financial-planning pages (S06–S10), page-number and header-rule fixes, split amounts and years repaired with a second PDF reader (rule V3), rights confirmed from each publisher. **Still outstanding:** an SSPN ↔ NESS terminology map, Form B guidance, and YA 2026 sources when published.
@@ -105,7 +107,7 @@ No claim about system fairness is made; there is no retrieval or model yet.
 - KWSP and AKPK pages are re-captured and re-verified before each release.
 - Full text stays private under the publishers' terms.
 
-**Not covered:** budgeting beyond AKPK's brief guidance (FR3 budgeting is **HOLD** until P2), and the Form B group.
+**Not covered:** budgeting beyond AKPK's brief guidance, eligibility for EPF withdrawals other than Akaun Fleksibel, and the Form B group. The first two were on **HOLD** or a gap at the audit; since 29 December 2026 they are outside the V1 scope of FR3 and FR2.
 
 **Re-review triggers:** a source SHA-256 change, new LHDN documents, a change on the KWSP or AKPK pages, a change of PDF extractor, or retrieval errors traced back to the data.
 

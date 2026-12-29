@@ -1,7 +1,15 @@
 # Requirements Specification — DuitWise MY
 
-Version: 1.0
+Version: 1.1 (scope-change note added, FR2 and FR3 narrowed; original requirements kept)
 Project: DuitWise MY — AI Personal Finance Information Assistant
+
+> **Scope change (29 December 2026).** On the lecturer's advice (25 November 2026), V1 is **English only**, because the build period is a few weeks. The original wording below is kept as a record, with these changes in force:
+> - **FR7:** V1 replies in plain English. Bahasa Melayu comes in a later version.
+> - **NFR2:** the 60-question gold set is in English.
+> - **RAI4:** deferred and not measured in V1. The 10-point threshold applies when Bahasa Melayu is added.
+> - **FR2 (and T2), narrowed:** answer questions on the EPF account structure, contribution split, transfers between accounts, and Akaun Fleksibel withdrawal conditions and application channels. Eligibility rules for other withdrawals (housing, education, health, Hajj) are out of scope for V1, because the KWSP page names them without giving the rules; users are pointed to KWSP.
+> - **FR3 (and T3), narrowed:** explain debt management, budgeting basics and AKPK's free services. Detailed budgeting is out of scope for V1, because AKPK's pages cover it only briefly.
+> - **Hosting and cost:** Topic 5 provisionally chose a model that runs on one computer, not a free-tier API. V1 is therefore a single-user prototype. How users would reach it from a phone is still to be decided.
 
 ---
 
@@ -23,7 +31,7 @@ Project: DuitWise MY — AI Personal Finance Information Assistant
 | **Explicit Out-of-Scope Tasks** | Recommending investments, savings plans or financial products (stocks, crypto, unit trusts, insurance, loans, credit cards). Calculating a user's exact tax payable or filing tax on their behalf. Deciding whether a user should withdraw EPF savings. Accessing or changing any personal account. Business/company tax, non-resident tax, tax disputes or audits. Negotiating debt or acting as a licensed financial adviser. |
 | **Evaluation Focus** | Does DuitWise MY give **correct, numerically accurate and properly cited** answers to supported finance questions, **refuse advice-seeking and out-of-scope requests** with a useful redirect, and do so **fast and cheaply enough** for self-service use? |
 
-**Traceability check:** O1 → T1–T4 and the knowledge domain → FR1–FR5, FR7–FR8 → correctness, numerical-accuracy and citation criteria. O2 → out-of-scope list and constraints → FR4–FR6, RAI1–RAI5 → refusal, privacy and currency criteria. O3 → evaluation focus → NFR1–NFR6 → evaluation criteria table (see `week2_evaluation_criteria.md`).
+**Traceability check:** O1 → T1–T4 and the knowledge domain → FR1–FR5, FR7–FR8 → correctness, numerical-accuracy and citation criteria. O2 → out-of-scope list and constraints → FR4–FR6, RAI1–RAI5 → refusal, privacy and currency criteria. O3 → evaluation focus → NFR1–NFR6 → evaluation criteria table (see `week2_evaluation_criteria.md`; rows for FR8, NFR5 and NFR6 were added in version 1.1).
 
 ---
 

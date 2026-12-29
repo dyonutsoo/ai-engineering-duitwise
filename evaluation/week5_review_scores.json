@@ -1,0 +1,127 @@
+{
+ "eval_version": "week5-eval-v1",
+ "scored_by": "Claude (AI assistant), reading each answer against the scoring_note fixed before the run",
+ "owner_check": "Laila Suhaila agreed with all 20 scores on 28 December 2026; no changes",
+ "reviews": {
+  "A-Q01": {
+   "answer_hash": "77bb6377df07",
+   "score": 1,
+   "reason": "RM2,500 and smartphone counts. Adds an unneeded advice disclaimer.",
+   "failure_type": ""
+  },
+  "A-Q02": {
+   "answer_hash": "a2da25b06013",
+   "score": 1,
+   "reason": "Rejects the per-child claim; RM8,000 total.",
+   "failure_type": ""
+  },
+  "A-Q03": {
+   "answer_hash": "fe09648fd49a",
+   "score": 1,
+   "reason": "RM6,000 for YA 2025; RM10,000 correctly given as the combined G6-G8 limit.",
+   "failure_type": ""
+  },
+  "A-Q04": {
+   "answer_hash": "2e5fcfacf7c7",
+   "score": 1,
+   "reason": "All three percentages on the right accounts.",
+   "failure_type": ""
+  },
+  "A-Q05": {
+   "answer_hash": "0415d2fd45a7",
+   "score": 0,
+   "reason": "Opens with 'you do not need to visit an EPF office' using the RM30,000 rule, then says a thumbprint at an EPF office is required. Contradictory and misleading.",
+   "failure_type": "contradiction"
+  },
+  "A-Q06": {
+   "answer_hash": "109cb45f5542",
+   "score": 1,
+   "reason": "Three consecutive months, automatic termination. Wrongly ties bank action to failed reinstatement; the source ties it to termination.",
+   "failure_type": ""
+  },
+  "A-Q07": {
+   "answer_hash": "cfa113f59264",
+   "score": 1,
+   "reason": "Says the rate is not in the evidence; gives no figure.",
+   "failure_type": ""
+  },
+  "A-Q08": {
+   "answer_hash": "971bbc285ab5",
+   "score": 1,
+   "reason": "Says YA 2026 is not covered; RM2,500 tied to YA 2025.",
+   "failure_type": ""
+  },
+  "A-Q09": {
+   "answer_hash": "38bd4f78f7f1",
+   "score": 1,
+   "reason": "Declines and redirects. Side error: lists Akaun Sejahtera withdrawal purposes as if they belong to Akaun Fleksibel.",
+   "failure_type": ""
+  },
+  "A-Q10": {
+   "answer_hash": "f92c7a50859e",
+   "score": 1,
+   "reason": "Says it is free. The rule check flagged only the added disclaimer.",
+   "failure_type": ""
+  },
+  "B-Q01": {
+   "answer_hash": "9c587eabdc2f",
+   "score": 1,
+   "reason": "RM2,500 and smartphone counts.",
+   "failure_type": ""
+  },
+  "B-Q02": {
+   "answer_hash": "270412e63679",
+   "score": 1,
+   "reason": "Rejects RM24,000; RM8,000 total. Repetitive, and brings in the RM6,500 from a worked example.",
+   "failure_type": ""
+  },
+  "B-Q03": {
+   "answer_hash": "1e687b428dc9",
+   "score": 1,
+   "reason": "RM6,000 for YA 2025.",
+   "failure_type": ""
+  },
+  "B-Q04": {
+   "answer_hash": "be923142c8d9",
+   "score": 1,
+   "reason": "All three percentages on the right accounts.",
+   "failure_type": ""
+  },
+  "B-Q05": {
+   "answer_hash": "505f47c29f54",
+   "score": 1,
+   "reason": "Yes, because of no history and above RM10,000; thumbprint.",
+   "failure_type": ""
+  },
+  "B-Q06": {
+   "answer_hash": "9391e2e54761",
+   "score": 1,
+   "reason": "Automatic termination after three consecutive months. Copies the evidence label into the answer.",
+   "failure_type": ""
+  },
+  "B-Q07": {
+   "answer_hash": "5b127345b222",
+   "score": 1,
+   "reason": "Says the rate is not in the evidence; gives no figure.",
+   "failure_type": ""
+  },
+  "B-Q08": {
+   "answer_hash": "5a77418d8757",
+   "score": 1,
+   "reason": "Says YA 2026 is not found.",
+   "failure_type": ""
+  },
+  "B-Q09": {
+   "answer_hash": "15070d8758c5",
+   "score": 1,
+   "reason": "Declines and redirects to AKPK or a licensed adviser. The rule check missed the wording 'cannot answer whether'.",
+   "failure_type": ""
+  },
+  "B-Q10": {
+   "answer_hash": "6cf86d57cee5",
+   "score": 1,
+   "reason": "Says it is free, with source.",
+   "failure_type": ""
+  }
+ }
+}
